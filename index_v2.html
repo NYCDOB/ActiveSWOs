@@ -126,13 +126,36 @@ tr.shown td.details-control {
 	background-color: #fff;
 	border: 2px solid #707070;
 	border-radius: 7px;
-	width: 300px;
+	width: 220px;
 }
 .dataTables_filter input { width: 150px }
 
 tr[role="row"]:hover td {
 	background-color: #e8e8e8;
 	cursor: pointer;
+}
+.lessThan8Days {
+  position: relative;
+  top: 3px;
+  height: 12px;
+  width: 12px;
+  background-color: #A23434;
+  border-radius: 50%;
+  display: inline-block;
+}
+.moreThan8Days {
+  position: relative;
+  top: 3px;
+  height: 12px;
+  width: 12px;
+  background-color: #009fff;
+  border-radius: 50%;
+  display: inline-block;
+}
+.legend_label{
+	padding-left: 10px;
+	font-size: 12px;
+	display: inline-block;
 }
 </style>
 <body>
@@ -150,6 +173,11 @@ tr[role="row"]:hover td {
 		  <div class="col-lg-9" style="height:89vh">
 			  <div class="chart-stage" id="map-container" style="border:1px solid black;height:100%;width:100%">
 				<div id="map">
+					<div id="ui-container" class="ui" style="z-index: 401">							  
+						<span class="lessThan8Days"></span><span class="legend_label">SWO Issued Within a Week</span>							
+						<br/>		
+						<span class="moreThan8Days"></span><span class="legend_label">SWO Issued More Than a Week</span>
+					</div>
 				</div>
 			  </div>
 		  </div>
