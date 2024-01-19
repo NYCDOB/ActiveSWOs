@@ -441,6 +441,7 @@ var width = $("#map").width(),
 	filteredData,
 	latLngs = [],
 	previousColor,
+	yearVal = '',
 	vCD = new Set(),
 	vYears = new Set();
 
@@ -548,7 +549,7 @@ var width = $("#map").width(),
 
 
 	//d3.csv("https://raw.githubusercontent.com/NYCDOB/ActiveAHVs/gh-pages/data/activeAHVs.csv",function(data){
-	d3.csv("data/ActiveSWOs.csv",function(data){
+	d3.csv("data/ActiveSWOs_011924.csv",function(data){
 				points = data.map(function(d){
 				d.latLng = [+d.Latitude,+d.Longitude];
 				d.bin = d.BIN;				
@@ -594,8 +595,10 @@ var width = $("#map").width(),
 			} else {
 				yearVal = $(this).val();	
 			}
+			console.log(yearVal);
 		})
-
+		
+		
 			
 		function fBuild(n,q){
 			d=document.querySelector("#"+n);
@@ -642,8 +645,7 @@ var width = $("#map").width(),
 			points = swoFltrVals.map(function(d){
 				return d;
 			})
-			 
-		
+			
 			map.removeLayer(pointsOverlay);
 			pointsOverlay.addTo(map);
 			zoom(latLngs);
@@ -734,13 +736,6 @@ var width = $("#map").width(),
 
 		var clearFilterClick = document.getElementById('clr_btn');
 		clearFilterClick.onclick = function(){	
-			<!-- $("#dropdownYear").val("PAST 3 YEARS"); -->
-			<!-- $("#dropdownBoro").val("CITYWIDE"); -->
-			<!-- $('#swoLoc').text("CITYWIDE"); -->
-			<!-- $('#swoYear').text("PAST 3 YEARS"); -->
-			<!-- getTotal();			 -->
-			<!-- clearTable(); -->
-			<!-- clearTableSlct(); -->
 			location.reload();
 		}
 
@@ -753,6 +748,7 @@ var width = $("#map").width(),
 			dTable.column(4).search(yearVal).draw();
 			//dTable.column(1).search(fltrBINs).column(4).search(yearVal).draw();
 		}	
+		
 		<!-- function clearTable(){ -->
 			<!-- $('#riskTable').DataTable().search('').columns().search('').draw(); -->
 		<!-- } -->
@@ -875,7 +871,7 @@ var width = $("#map").width(),
 
 				"ajax": {
 					//"url": "https://raw.githubusercontent.com/NYCDOB/ActiveAHVs/gh-pages/data/activeAHVsJson.json",
-					"url": "data/ActiveSWOs.json",
+					"url": "data/ActiveSWOs_011924.json",
 					"dataSrc": ""
 				},
 				//order: [[3, "asc"],[2, "asc"]],
